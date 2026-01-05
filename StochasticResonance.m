@@ -64,7 +64,7 @@ vmax = -55;
 scaledSignal = vmin + (vmax - vmin) * (signalInput - min(signalInput)) / (max(signalInput) - min(signalInput));
 
 % Figure 1: Low Noise
-figure('Position', [50, 400, 800, 400]);
+figure;
 set(gcf, 'Color', 'white');
 plot(time, vLow, 'b-', 'LineWidth', 1.5); hold on;
 plot(time, scaledSignal, 'g-', 'LineWidth', 2, 'Color', [0.2 0.8 0.2]);
@@ -80,7 +80,7 @@ ylim([-85, -50]);
 set(gca, 'FontSize', 11);
 
 % Figure 2: Optimal Noise
-figure('Position', [50, 50, 800, 400]);
+figure;
 set(gcf, 'Color', 'white');
 plot(time, vOpt, 'b-', 'LineWidth', 1.5); hold on;
 plot(time, scaledSignal, 'g-', 'LineWidth', 2, 'Color', [0.2 0.8 0.2]);
@@ -96,7 +96,7 @@ ylim([-85, -50]);
 set(gca, 'FontSize', 11);
 
 % Figure 3: High Noise
-figure('Position', [900, 400, 800, 400]);
+figure;
 set(gcf, 'Color', 'white');
 plot(time, vHigh, 'b-', 'LineWidth', 1.5); hold on;
 plot(time, scaledSignal, 'g-', 'LineWidth', 2, 'Color', [0.2 0.8 0.2]);
@@ -109,4 +109,5 @@ legend('V(t)', 'Input Signal', 'Threshold', 'Resting', 'Location', 'southeast');
 grid on;
 xlim([0, T]);
 ylim([-85, -50]);
+
 set(gca, 'FontSize', 11);
